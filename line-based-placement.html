@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid: Line-Based Placement</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 100px);
+      gap: 10px;
+      width: 90%;
+      margin: 20px auto;
+      background-color: #fff;
+      border: 2px solid #333; 
+    }
+
+    .grid-item {
+      padding: 10px;
+      border: 1px solid #999;
+      background-color: #e0e0e0;
+    }
+
+
+    .item-a {
+      background-color: #f8d7da;
+      grid-column: 1 / 3; 
+      grid-row: 1 / 2;    
+    }
+
+    .item-b {
+      background-color: #d1ecf1;
+      grid-column-start: 3;  
+      grid-column-end: 4;    
+      grid-row-start: 1;     
+      grid-row-end: 4;       
+    }
+    
+    .item-c {
+      background-color: #d4edda;
+      grid-column: 1 / 2;    
+      grid-row: 2 / 4;       
+    }
+
+    .item-d {
+      background-color: #fff3cd;
+      grid-column: 2 / 3;    
+      grid-row: 2 / 3;       
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Page Layout: Line-Based Placement</h1>
+  <p>This grid has 4 column lines and 4 row lines. We place items by referencing these line numbers.</p>
+
+  <div class="grid-container">
+    <div class="grid-item item-a">
+      <strong>Item A:</strong><br>
+      I am placed from column line <strong>1</strong> to <strong>3</strong>,
+      and row line <strong>1</strong> to <strong>2</strong>.
+    </div>
+    <div class="grid-item item-b">
+      <strong>Item B:</strong><br>
+      I start at column line <strong>3</strong> and go to <strong>4</strong>.
+      I start at row line <strong>1</strong> and span all the way to line <strong>4</strong>.
+    </div>
+    <div class="grid-item item-c">
+      <strong>Item C:</strong><br>
+      I start at column line <strong>1</strong> and go to <strong>2</strong>.
+      I start at row line <strong>2</strong> and go to <strong>4</strong>.
+    </div>
+    <div class="grid-item item-d">
+      <strong>Item D:</strong><br>
+      I start at column line <strong>2</strong> and go to <strong>3</strong>,
+      and row line <strong>2</strong> to <strong>3</strong>.
+    </div>
+  </div>
+
+</body>
+</html>

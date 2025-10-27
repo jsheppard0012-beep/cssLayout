@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid: Template Areas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .grid-container {
+      display: grid;
+      height: 400px;
+      width: 90%;
+      margin: 20px auto;
+      
+      grid-template-columns: 150px 1fr 1fr;
+      grid-template-rows: 60px 1fr 50px;
+      gap: 10px;
+
+      grid-template-areas:
+        "header  header  header"
+        "sidebar main    main"
+        "footer  footer  footer";
+      
+      border: 2px solid #333;
+    }
+
+    .header {
+      grid-area: header;
+      background-color: #f8d7da;
+    }
+    .sidebar {
+      grid-area: sidebar;
+      background-color: #d1ecf1;
+    }
+    .main {
+      grid-area: main;
+      background-color: #d4edda;
+    }
+    .footer {
+      grid-area: footer;
+      background-color: #fff3cd;
+    }
+
+    .grid-item {
+      padding: 10px;
+      border: 1px solid #999;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Page Layout: Grid Template Areas</h1>
+  <p>We assign names to items (e.g., 'header', 'main') and then draw a map with <code>grid-template-areas</code>.</p>
+
+  <div class="grid-container">
+    <div class="grid-item header">
+      <strong>Header:</strong><br>
+      My <code>grid-area</code> is <strong>header</strong>. I span 3 columns in the first row of the "map".
+    </div>
+    <div class="grid-item sidebar">
+      <strong>Sidebar:</strong><br>
+      My <code>grid-area</code> is <strong>sidebar</strong>.
+    </div>
+    <div class="grid-item main">
+      <strong>Main Content:</strong><br>
+      My <code>grid-area</code> is <strong>main</strong>. I span 2 columns.
+    </div>
+    <div class="grid-item footer">
+      <strong>Footer:</strong><br>
+      My <code>grid-area</code> is <strong>footer</strong>. I span 3 columns in the last row.
+    </div>
+  </div>
+
+</body>
+</html>
